@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Administração do catálogo | Flor de Mandacaru</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/admin.css" />
+    <link rel="stylesheet" href="./css/admin-images.css" />
+  </head>
+  <body class="admin-page">
+    <header class="header admin-header">
+      <a class="brand" href="./index.html"
+        ><img src="./assets/logo.svg" alt="Flor de Mandacaru"
+      /></a>
+      <nav class="nav">
+        <a href="./index.html">Início</a><a href="./loja.html">Loja</a>
+      </nav>
+    </header>
+    <main class="admin-main">
+      <div class="page-heading">
+        <h1>Catálogo</h1>
+        <p>Cadastre e mantenha os itens da loja atualizados.</p>
+      </div>
+      <p id="admin-message" class="admin-message" role="status"></p>
+      <nav class="admin-switch" aria-label="Seções do catálogo">
+        <span class="admin-switch-thumb" aria-hidden="true"></span
+        ><button
+          type="button"
+          class="active"
+          data-admin-view="catalog"
+          aria-pressed="true"
+        >
+          Visualizar itens</button
+        ><button type="button" data-admin-view="data" aria-pressed="false">
+          Dados do item
+        </button>
+      </nav>
+      <section class="admin-layout">
+        <div id="catalog-panel" class="admin-panel admin-view-panel">
+          <div class="admin-panel-heading">
+            <h2>Itens cadastrados</h2>
+            <button id="new-item" class="button-primary" type="button">
+              Novo item</button
+            ><label
+              >Buscar<input
+                id="admin-search"
+                type="search"
+                placeholder="Nome ou código"
+            /></label>
+          </div>
+          <div id="admin-list" class="admin-list" aria-live="polite"></div>
+        </div>
+        <form
+          id="item-form"
+          class="admin-panel admin-form admin-view-panel"
+          data-view="data"
+        >
+          <h2 id="form-heading">Dados do item</h2>
+          <input type="hidden" name="id" /><label
+            >Categoria<select name="tipo" required>
+              <option value="PLANTA">Planta</option>
+              <option value="BUQUE">Buquê</option>
+              <option value="ARRANJO">Arranjo</option>
+              <option value="VASO">Vaso</option>
+              <option value="PAPEL">Papel</option>
+              <option value="LACO">Laço</option>
+            </select></label
+          >
+          <div data-fields="PLANTA VASO BUQUE ARRANJO" data-product-fields>
+            <label>Nome<input name="nome" maxlength="120" /></label
+            ><label
+              >Descrição<textarea name="descricao" rows="3"></textarea>
+            </label>
+            <div class="field-row">
+              <label
+                >Preço<input
+                  name="preco"
+                  type="number"
+                  min="0"
+                  step="0.01" /></label
+              ><label
+                >Estoque<input
+                  name="estoque"
+                  type="number"
+                  min="0"
+                  step="1"
+                  value="0"
+              /></label>
+            </div>
+          </div>
+          <div data-fields="PAPEL" hidden>
+            <label>Nome<input name="nome" maxlength="120" required /></label>
+          </div>
+          <label data-field="material" hidden
+            >Material<input name="material" /></label
+          ><label data-field="precoAdicional" hidden
+            >Preço adicional<input
+              name="precoAdicional"
+              type="number"
+              min="0"
+              step="0.01"
+              value="0"
+          /></label>
+          <div data-fields="PLANTA" hidden>
+            <label>Nome científico<input name="nomeCientifico" /></label
+            ><label>Tipo de planta<input name="tipoPlanta" /></label
+            ><label
+              ><input name="possuiFlor" type="checkbox" /> Possui flores</label
+            ><label>Necessidade de água<input name="necessidadeAgua" /></label
+            ><label>Luminosidade<input name="luminosidade" /></label
+            ><label>Cuidados<textarea name="cuidados"></textarea></label
+            ><label>Época de floração<input name="epocaFloracao" /></label
+            ><label>Tipo de folhagem<input name="tipoFolhagem" /></label>
+          </div>
+          <div data-fields="VASO" hidden>
+            <label>Material<input name="material" /></label>
+            <div class="field-row">
+              <label
+                >Altura (cm)<input
+                  name="altura"
+                  type="number"
+                  min="0.01"
+                  step="0.01" /></label
+              ><label
+                >Largura (cm)<input
+                  name="largura"
+                  type="number"
+                  min="0.01"
+                  step="0.01"
+              /></label>
+            </div>
+          </div>
+          <div data-fields="BUQUE ARRANJO" hidden>
+            <label>Estilo<input name="estilo" /></label>
+          </div>
+          <div data-fields="BUQUE" hidden>
+            <label
+              >Papel padrão<select
+                name="papelPadraoId"
+                required
+              ></select></label
+            ><label
+              >Laço padrão<select name="lacoPadraoId" required></select
+            ></label>
+          </div>
+          <div data-fields="ARRANJO" hidden>
+            <label>Tamanho<input name="tamanho" /></label
+            ><label
+              >Vaso padrão (opcional)<select name="vasoPadraoId">
+                <option value="">Sem vaso padrão</option>
+              </select></label
+            >
+          </div>
+          <section class="admin-data-section color-editor">
+            <h3>Cores disponíveis</h3>
+            <p class="admin-hint">
+              Selecione as cores associadas ao item, conforme o cadastro de
+              cores.
+            </p>
+            <div id="color-options" class="color-options"></div>
+            <div class="new-color-fields">
+              <label
+                >Nova cor<input
+                  id="new-color-name"
+                  maxlength="60"
+                  placeholder="Ex.: Rosa" /></label
+              ><label
+                >Código hexadecimal<input
+                  id="new-color-hex"
+                  type="color"
+                  value="#d83b58" /></label
+              ><label
+                >Descrição (opcional)<input
+                  id="new-color-description"
+                  maxlength="255" /></label
+              ><button id="create-color" class="button-secondary" type="button">
+                Cadastrar cor
+              </button>
+            </div>
+          </section>
+          <section
+            class="admin-data-section composition-editor"
+            data-fields="BUQUE ARRANJO"
+            hidden
+          >
+            <h3>Composição de flores</h3>
+            <p class="admin-hint">
+              Escolha as plantas e informe quantas unidades entram neste
+              produto.
+            </p>
+            <div id="composition-rows" class="composition-rows"></div>
+            <button id="add-component" class="button-secondary" type="button">
+              Adicionar flor
+            </button>
+          </section>
+          <label class="active-field"
+            ><input name="ativo" type="checkbox" checked /> Disponível no
+            catálogo</label
+          >
+          <section class="image-editor">
+            <h3>Imagens</h3>
+            <div id="stored-images" class="stored-images"></div>
+            <label
+              >Adicionar imagens (WEBP, PNG ou JPG)<input
+                name="arquivos"
+                type="file"
+                accept="image/webp,image/png,image/jpeg"
+                multiple
+            /></label>
+            <p class="admin-hint">
+              Cada arquivo pode ter uma finalidade, descrição e ordem próprias.
+              Você pode misturar ícones, composição, editoriais e fotos da
+              galeria.
+            </p>
+            <div id="image-previews" class="image-previews"></div>
+          </section>
+          <button class="button-primary" type="submit">Salvar item</button
+          ><button
+            id="cancel-edit"
+            class="button-secondary"
+            type="button"
+            hidden
+          >
+            Cancelar edição
+          </button>
+          <p class="admin-hint">
+            O código de catálogo é criado pelo backend. Esta instalação ainda
+            não possui autenticação administrativa: não exponha o endereço da
+            API publicamente.
+          </p>
+        </form>
+      </section>
+    </main>
+    <script src="./js/admin.js" defer></script>
+  </body>
+</html>

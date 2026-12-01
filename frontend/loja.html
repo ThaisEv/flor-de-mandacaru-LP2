@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Conheça flores, buquês e arranjos da Flor de Mandacaru."
+    />
+    <title>Loja | Flor de Mandacaru</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link
+      rel="stylesheet"
+      href="./css/loja.css?v=20261130-bouquet-reference-6"
+    />
+  </head>
+  <body class="storefront">
+    <header class="header store-header" aria-label="Navegação principal">
+      <a
+        class="brand"
+        href="./index.html"
+        aria-label="Flor de Mandacaru - início"
+        ><img src="./assets/logo.svg" alt="Flor de Mandacaru"
+      /></a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="store-nav"
+        aria-label="Abrir menu"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="store-nav" aria-label="Loja">
+        <a href="./index.html">Início</a
+        ><a href="#catalogo" data-route="catalogo">Catálogo</a
+        ><a href="#montar" data-route="montar">Monte seu buquê</a
+        ><a href="#acompanhar" data-route="acompanhar">Meus pedidos</a>
+      </nav>
+      <div class="header-actions">
+        <a
+          class="cart-button store-cart-link"
+          href="#carrinho"
+          data-route="carrinho"
+          aria-label="Carrinho"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 4h2l2.2 10.2h10.6l2-7H6"></path>
+            <circle cx="9" cy="19" r="1.2"></circle>
+            <circle cx="17" cy="19" r="1.2"></circle></svg
+          ><span class="cart-count" aria-live="polite">0</span></a
+        >
+      </div>
+    </header>
+
+    <main class="store-main" id="store-main" tabindex="-1">
+      <section class="page-view" data-page="catalogo">
+        <div class="catalog-heading-row">
+          <div class="page-heading">
+            <h1>Catálogo</h1>
+            <p>Buquês, arranjos e presentes feitos com cuidado.</p>
+          </div>
+          <div class="catalog-toolbar">
+            <label class="sort-label"
+              >Ordenar
+              <select id="catalog-sort">
+                <option value="nome">Nome</option>
+                <option value="preco-asc">Menor preço</option>
+                <option value="preco-desc">Maior preço</option>
+              </select></label
+            >
+          </div>
+        </div>
+        <div
+          class="catalog-sections"
+          id="catalog-sections"
+          aria-live="polite"
+        ></div>
+      </section>
+
+      <section class="page-view" data-page="produto" hidden>
+        <div id="product-detail"></div>
+      </section>
+
+      <section class="page-view" data-page="montar" hidden>
+        <div class="page-heading">
+          <h1>Monte seu buquê</h1>
+          <p>
+            Escolha o tamanho, componha com flores e finalize com papel e laço.
+          </p>
+        </div>
+        <div class="bouquet-builder-layout">
+          <div class="bouquet-builder-visual">
+            <section class="builder-section">
+              <div class="section-title">
+                <span class="step-number">1</span>
+                <div>
+                  <h2>Escolha o tamanho</h2>
+                  <p>Defina quantas flores vão compor seu buquê.</p>
+                </div>
+              </div>
+              <div class="size-grid" id="size-grid"></div>
+            </section>
+            <section class="bouquet-stage-card" aria-label="Prévia do buquê">
+              <div
+                class="bouquet-preview"
+                id="bouquet-preview"
+                aria-live="polite"
+              >
+                <span class="preview-empty">Suas flores aparecem aqui</span>
+              </div>
+            </section>
+          </div>
+          <div class="bouquet-builder-options">
+            <section class="builder-section">
+              <div class="section-title">
+                <span class="step-number">2</span>
+                <div>
+                  <h2>Escolha as flores</h2>
+                  <p id="flower-progress">Selecione um tamanho para começar.</p>
+                </div>
+              </div>
+              <div class="flower-grid" id="flower-grid"></div>
+              <p class="builder-hint">
+                Toque em uma flor para colocá-la na próxima posição, ou toque
+                antes em uma posição vazia do buquê para escolher onde ela
+                entra. Toque numa flor já colocada para tirá-la. Você pode
+                repetir a mesma espécie.
+              </p>
+            </section>
+            <section class="builder-section">
+              <div class="section-title">
+                <span class="step-number">3</span>
+                <div>
+                  <h2>Escolha o acabamento</h2>
+                  <p>Papel e laço para dar o toque final.</p>
+                </div>
+              </div>
+              <div class="finish-grid">
+                <div>
+                  <h3>Papel</h3>
+                  <div id="paper-options" class="option-list"></div>
+                </div>
+                <div>
+                  <h3>Laço</h3>
+                  <div id="bow-options" class="option-list"></div>
+                </div>
+              </div>
+            </section>
+            <aside class="composition-card">
+              <h2>Sua composição</h2>
+              <ol id="composition-list" class="composition-list"></ol>
+              <div class="composition-meta">
+                <span id="composition-size">Tamanho não selecionado</span
+                ><span id="composition-count">0 flores</span>
+              </div>
+              <div class="summary-total">
+                <span>Valor estimado</span
+                ><strong id="composition-price">R$ 0,00</strong>
+              </div>
+              <div class="bouquet-actions">
+                <button
+                  class="button-secondary"
+                  id="clear-bouquet"
+                  type="button"
+                >
+                  Limpar</button
+                ><button
+                  class="button-secondary"
+                  id="surprise-bouquet"
+                  type="button"
+                >
+                  Surpreenda</button
+                ><button
+                  class="button-primary"
+                  id="add-custom-bouquet"
+                  type="button"
+                  disabled
+                >
+                  Adicionar ao carrinho
+                </button>
+              </div>
+              <p
+                class="small-note"
+                id="builder-cart-hint"
+                aria-live="polite"
+              ></p>
+              <p class="small-note">
+                O valor será calculado com os preços cadastrados no catálogo.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-view" data-page="carrinho" hidden>
+        <div class="page-heading">
+          <h1>Carrinho</h1>
+          <p>Revise seus produtos e personalizações.</p>
+        </div>
+        <div class="cart-layout">
+          <div class="cart-lines" id="cart-lines"></div>
+          <aside class="order-summary" id="cart-summary"></aside>
+        </div>
+      </section>
+
+      <section class="page-view" data-page="finalizar" hidden>
+        <div class="page-heading">
+          <h1>Finalizar pedido</h1>
+          <p>Informe os dados para entrega e escolha como pretende pagar.</p>
+        </div>
+        <form class="checkout-layout" id="checkout-form">
+          <div class="checkout-fields">
+            <section class="form-card">
+              <h2>Seus dados</h2>
+              <div class="field-grid">
+                <label
+                  >Nome completo<input
+                    name="nome"
+                    autocomplete="name"
+                    required
+                    maxlength="120" /></label
+                ><label
+                  >E-mail<input
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    required
+                    maxlength="150" /></label
+                ><label
+                  >Telefone<input
+                    name="telefone"
+                    type="tel"
+                    autocomplete="tel"
+                    required
+                    maxlength="20"
+                /></label>
+              </div>
+            </section>
+            <section class="form-card">
+              <h2>Endereço de entrega</h2>
+              <div class="field-grid">
+                <label
+                  >CEP<input
+                    name="cep"
+                    autocomplete="postal-code"
+                    required
+                    maxlength="9" /></label
+                ><label
+                  >Estado (UF)<input
+                    name="estado"
+                    autocomplete="address-level1"
+                    required
+                    minlength="2"
+                    maxlength="2" /></label
+                ><label class="field-wide"
+                  >Logradouro<input
+                    name="logradouro"
+                    autocomplete="street-address"
+                    required
+                    maxlength="150" /></label
+                ><label
+                  >Número<input name="numero" required maxlength="20" /></label
+                ><label
+                  >Complemento<input
+                    name="complemento"
+                    maxlength="100" /></label
+                ><label
+                  >Bairro<input name="bairro" required maxlength="100" /></label
+                ><label
+                  >Cidade<input
+                    name="cidade"
+                    autocomplete="address-level2"
+                    required
+                    maxlength="100"
+                /></label>
+              </div>
+            </section>
+            <section class="form-card">
+              <h2>Pagamento</h2>
+              <label class="payment-choice"
+                ><input type="radio" name="metodo" value="PIX" checked /> Pix
+                <span
+                  >Pagamento será registrado como pendente; esta página não
+                  processa pagamentos.</span
+                ></label
+              ><label class="payment-choice"
+                ><input type="radio" name="metodo" value="CARTAO_CREDITO" />
+                Cartão de crédito
+                <span>Sem cobrança real nesta etapa.</span></label
+              ><label class="payment-choice"
+                ><input type="radio" name="metodo" value="CARTAO_DEBITO" />
+                Cartão de débito
+                <span>Sem cobrança real nesta etapa.</span></label
+              ><label class="payment-choice"
+                ><input type="radio" name="metodo" value="DINHEIRO" /> Dinheiro
+                na entrega</label
+              >
+            </section>
+          </div>
+          <aside class="order-summary" id="checkout-summary"></aside>
+        </form>
+      </section>
+
+      <section class="page-view" data-page="acompanhar" hidden>
+        <div class="page-heading">
+          <h1>Acompanhe seu pedido</h1>
+          <p>Informe o número do pedido e o e-mail usado na compra.</p>
+        </div>
+        <form class="tracking-search" id="tracking-form">
+          <label for="tracking-id"
+            >Número do pedido<input
+              id="tracking-id"
+              name="id"
+              inputmode="numeric"
+              required
+              placeholder="Ex.: 1042" /></label
+          ><label for="tracking-email"
+            >E-mail da compra<input
+              id="tracking-email"
+              name="email"
+              type="email"
+              required
+              placeholder="voce@email.com" /></label
+          ><button class="button-primary" type="submit">Consultar</button>
+        </form>
+        <div id="tracking-result" aria-live="polite"></div>
+      </section>
+
+      <section class="page-view" data-page="pedido" hidden>
+        <div id="order-detail"></div>
+      </section>
+    </main>
+
+    <footer class="store-footer">
+      <a href="./index.html"
+        ><img src="./assets/logo.svg" alt="Flor de Mandacaru"
+      /></a>
+      <p>Nossa essência floresce de onde viemos.</p>
+      <a href="#catalogo" data-route="catalogo">Voltar ao catálogo</a>
+    </footer>
+    <dialog class="confirm-dialog" id="shrink-confirm">
+      <form method="dialog">
+        <h2>Reduzir o tamanho do buquê?</h2>
+        <p>
+          Algumas flores selecionadas excedem o limite do novo tamanho. Se
+          continuar, as últimas flores adicionadas serão removidas.
+        </p>
+        <div>
+          <button class="button-secondary" value="cancel">Manter seleção</button
+          ><button class="button-primary" value="confirm">
+            Reduzir e continuar
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./js/loja.js?v=20261201-cart-feedback-2" defer></script>
+  </body>
+</html>

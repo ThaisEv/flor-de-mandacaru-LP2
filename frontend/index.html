@@ -1,81 +1,226 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Flor de Mandacaru</title>
-  <meta name="description" content="Flores que carregam a beleza da nossa terra.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/style.css">
-</head>
-<body>
-  <main class="hero">
-    <header class="header" aria-label="Navegação principal">
-      <a class="brand" href="./index.html" aria-label="Flor de Mandacaru - início">
-        <img src="./assets/logo.svg" alt="Flor de Mandacaru">
-      </a>
-
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir menu">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <nav class="nav" id="main-nav" aria-label="Categorias">
-        <a class="active" href="./index.html">Início</a>
-        <a href="#flores">Flores</a>
-        <a href="#buques">Buquês</a>
-        <a href="#plantas">Plantas</a>
-        <a href="#presentes">Presentes</a>
-        <a href="#contato">Contato</a>
-      </nav>
-
-      <div class="header-actions">
-        <button class="search-button" type="button" aria-label="Pesquisar">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="11" cy="11" r="6.5"></circle>
-            <path d="M16 16l4 4"></path>
-          </svg>
-        </button>
-        <button class="action-button" type="button" aria-label="Favoritos">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20.8 4.7a5.5 5.5 0 00-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 00-7.8 7.8l1.1 1.1L12 21l7.8-7.4 1.1-1.1a5.5 5.5 0 000-7.8z"></path>
-          </svg>
-        </button>
-        <button class="cart-button" type="button" aria-label="Carrinho">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M3 4h2l2.2 10.2h10.6l2-7H6"></path>
-            <circle cx="9" cy="19" r="1.2"></circle>
-            <circle cx="17" cy="19" r="1.2"></circle>
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <section class="banner" aria-label="Coleção de flores">
-      <div class="banner-overlay"></div>
-      <div class="banner-content">
-        <h1>Flores que carregam a<br>beleza da nossa terra</h1>
-        <a class="catalog-button" href="#catalogo">
-          <span>Catálogo</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 5l7 7-7 7"></path>
-          </svg>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flor de Mandacaru</title>
+    <meta
+      name="description"
+      content="Flores que carregam a beleza da nossa terra."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div class="hero">
+      <header class="header" aria-label="Navegação principal">
+        <a
+          class="brand"
+          href="./index.html"
+          aria-label="Flor de Mandacaru - início"
+        >
+          <img src="./assets/logo.svg" alt="Flor de Mandacaru" />
         </a>
-      </div>
-    </section>
-  </main>
 
-  <div class="search-panel" aria-hidden="true">
-    <label for="search-input">O que você procura?</label>
-    <div class="search-field">
-      <input id="search-input" type="search" placeholder="Buscar flores, buquês...">
-      <button type="button" aria-label="Fechar pesquisa">×</button>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="main-nav"
+          aria-label="Abrir menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="nav" id="main-nav" aria-label="Loja">
+          <a class="active" href="./index.html">Início</a>
+          <a href="./loja.html#catalogo">Catálogo</a>
+          <a href="./loja.html#montar">Monte seu buquê</a>
+          <a href="./loja.html#acompanhar">Meus pedidos</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            class="search-button"
+            type="button"
+            aria-label="Pesquisar"
+            aria-expanded="false"
+            aria-controls="search-panel"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="M16 16l4 4"></path>
+            </svg>
+          </button>
+          <a
+            class="cart-button store-cart-link"
+            href="./loja.html#carrinho"
+            aria-label="Carrinho"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 4h2l2.2 10.2h10.6l2-7H6"></path>
+              <circle cx="9" cy="19" r="1.2"></circle>
+              <circle cx="17" cy="19" r="1.2"></circle>
+            </svg>
+            <span class="cart-count" aria-live="polite">0</span>
+          </a>
+        </div>
+      </header>
+
+      <section class="banner" aria-label="Coleção de flores">
+        <div class="banner-overlay"></div>
+        <div class="banner-content">
+          <h1>Flores que carregam a<br />beleza da nossa terra</h1>
+          <a class="catalog-button" href="./loja.html#catalogo">
+            <span>Catálogo</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 5l7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+      </section>
     </div>
-  </div>
 
-  <script src="./js/main.js"></script>
-</body>
+    <main class="home-content">
+      <section class="benefits" aria-label="O cuidado Flor de Mandacaru">
+        <div>
+          <span class="benefit-mark">01</span>
+          <p>
+            <strong>Escolhas com significado</strong><br />Flores para dizer o
+            que importa.
+          </p>
+        </div>
+        <div>
+          <span class="benefit-mark">02</span>
+          <p>
+            <strong>Feito para você</strong><br />Personalize seu próprio buquê.
+          </p>
+        </div>
+        <div>
+          <span class="benefit-mark">03</span>
+          <p>
+            <strong>Beleza que acolhe</strong><br />Composições cuidadas em cada
+            detalhe.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="home-section categories-section"
+        aria-labelledby="categories-title"
+      >
+        <div class="section-heading">
+          <div>
+            <h2 id="categories-title">Um gesto, muitas formas de florescer</h2>
+          </div>
+          <a class="text-link" href="./loja.html#catalogo"
+            >Ver o catálogo <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div class="home-categories">
+          <a
+            class="category-card category-bouquets"
+            href="./loja.html#catalogo"
+            data-category="BUQUE"
+            ><span class="category-art" aria-hidden="true"
+              ><i></i><i></i><i></i><b></b></span
+            ><span class="category-copy"
+              ><strong>Buquês</strong
+              ><span>Composições prontas, cheias de intenção.</span></span
+            ><span class="category-arrow" aria-hidden="true">↗</span></a
+          >
+          <a
+            class="category-card category-flowers"
+            href="./loja.html#catalogo"
+            data-category="PLANTA"
+            ><span class="category-art" aria-hidden="true"
+              ><i></i><i></i><i></i><b></b></span
+            ><span class="category-copy"
+              ><strong>Flores</strong
+              ><span>Escolha as flores que contam sua história.</span></span
+            ><span class="category-arrow" aria-hidden="true">↗</span></a
+          >
+          <a
+            class="category-card category-arrangements"
+            href="./loja.html#catalogo"
+            data-category="ARRANJO"
+            ><span class="category-art" aria-hidden="true"
+              ><i></i><i></i><i></i><b></b></span
+            ><span class="category-copy"
+              ><strong>Arranjos e plantas</strong
+              ><span>Beleza viva para acompanhar seus dias.</span></span
+            ><span class="category-arrow" aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+
+      <section class="customize-banner" aria-labelledby="customize-title">
+        <div class="customize-copy">
+          <h2 id="customize-title">Um buquê que começa com você</h2>
+          <p>
+            Escolha o tamanho, combine suas flores favoritas e finalize com
+            papel e laço.
+          </p>
+          <a class="light-button" href="./loja.html#montar"
+            >Monte seu buquê <span aria-hidden="true">→</span></a
+          >
+        </div>
+        <img
+          class="customize-image"
+          src="./assets/banner-buque.png"
+          alt=""
+          aria-hidden="true"
+        />
+      </section>
+
+      <section class="home-section brand-story" aria-labelledby="story-title">
+        <h2 id="story-title">Nossa essência floresce de onde viemos.</h2>
+        <p>
+          Uma floricultura inspirada na força e na delicadeza da nossa terra.
+          Criamos presentes florais para celebrar encontros, cuidar de quem
+          importa e tornar o cotidiano mais bonito.
+        </p>
+        <a class="text-link" href="./loja.html#catalogo"
+          >Descubra a loja <span aria-hidden="true">↗</span></a
+        >
+      </section>
+    </main>
+
+    <footer class="home-footer">
+      <a class="footer-brand" href="./index.html"
+        ><img src="./assets/logo.svg" alt="Flor de Mandacaru"
+      /></a>
+      <p>Flores que carregam a beleza da nossa terra.</p>
+      <nav aria-label="Links do rodapé">
+        <a href="./index.html">Início</a
+        ><a href="./loja.html#catalogo">Catálogo</a
+        ><a href="./loja.html#montar">Monte seu buquê</a>
+      </nav>
+      <small>© 2026 Flor de Mandacaru</small>
+    </footer>
+
+    <div class="search-panel" id="search-panel" aria-hidden="true">
+      <label for="search-input">O que você procura?</label>
+      <form class="search-field" id="search-form">
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Buscar flores, buquês..."
+        />
+        <button type="submit" aria-label="Buscar">↗</button>
+        <button class="close-search" type="button" aria-label="Fechar pesquisa">
+          ×
+        </button>
+      </form>
+    </div>
+
+    <script src="./js/main.js?v=20261201-home-catalog-images-1"></script>
+  </body>
 </html>

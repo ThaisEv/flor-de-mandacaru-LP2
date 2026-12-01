@@ -52,3 +52,14 @@ desktop.ini
 
 # Arquivos de configuração local
 application-local.properties
+
+# Persistência local criada em execução; manter só a pasta no Git.
+/backend/dados/**
+!/backend/dados/.gitkeep
+/backend/dados/**/*.lock
+/backend/dados/**/*.tmp
+
+# Imagens enviadas pelo administrador; preservar apenas a estrutura de pastas.
+/imagens/**
+!/imagens/**/
+!/imagens/**/.gitkeep
