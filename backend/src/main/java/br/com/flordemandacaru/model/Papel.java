@@ -1,13 +1,13 @@
 package br.com.flordemandacaru.model;
 
+import br.com.flordemandacaru.enums.FinalidadeImagem;
 import java.math.BigDecimal;
-import java.util.Objects;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
-import br.com.flordemandacaru.enums.FinalidadeImagem;
-
 public class Papel implements ImagemAssociavel {
+
     private Long id;
     private String codigo;
     private String nome;
@@ -22,8 +22,9 @@ public class Papel implements ImagemAssociavel {
     }
 
     public void atualizarPrecoAdicional(BigDecimal v) {
-        if (v == null || v.signum() < 0)
-            throw new IllegalArgumentException("preço adicional inválido");
+        if (v == null || v.signum() < 0) throw new IllegalArgumentException(
+            "preço adicional inválido"
+        );
         precoAdicional = v;
     }
 
@@ -45,8 +46,11 @@ public class Papel implements ImagemAssociavel {
 
     public void setCodigo(String codigo) {
         String validado = CodigoCatalogo.validar(codigo, "PAP");
-        if (this.codigo != null && !this.codigo.equals(validado))
-            throw new IllegalStateException("o código do papel é estável e não pode ser alterado");
+        if (
+            this.codigo != null && !this.codigo.equals(validado)
+        ) throw new IllegalStateException(
+            "o código do papel é estável e não pode ser alterado"
+        );
         this.codigo = validado;
     }
 
@@ -79,8 +83,7 @@ public class Papel implements ImagemAssociavel {
     }
 
     public void validarDisponibilidade() {
-        if (!ativo)
-            throw new IllegalStateException("papel indisponível");
+        if (!ativo) throw new IllegalStateException("papel indisponível");
     }
 
     public Long getId() {

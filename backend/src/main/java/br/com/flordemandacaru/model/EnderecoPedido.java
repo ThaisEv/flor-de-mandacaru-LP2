@@ -4,6 +4,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 public final class EnderecoPedido {
+
     private final Endereco enderecoOrigem;
     private final String cep;
     private final String logradouro;
@@ -14,14 +15,37 @@ public final class EnderecoPedido {
     private final String estado;
 
     public EnderecoPedido(Endereco endereco) {
-        this(Objects.requireNonNull(endereco, "endereço obrigatório"),
-                endereco.getCep(), endereco.getLogradouro(), endereco.getNumero(),
-                endereco.getComplemento(), endereco.getBairro(), endereco.getCidade(), endereco.getEstado());
+        this(
+            Objects.requireNonNull(endereco, "endereço obrigatório"),
+            endereco.getCep(),
+            endereco.getLogradouro(),
+            endereco.getNumero(),
+            endereco.getComplemento(),
+            endereco.getBairro(),
+            endereco.getCidade(),
+            endereco.getEstado()
+        );
     }
 
-    private EnderecoPedido(Endereco enderecoOrigem, String cep, String logradouro, String numero,
-            String complemento, String bairro, String cidade, String estado) {
-        new Endereco(cep, logradouro, numero, complemento, bairro, cidade, estado);
+    private EnderecoPedido(
+        Endereco enderecoOrigem,
+        String cep,
+        String logradouro,
+        String numero,
+        String complemento,
+        String bairro,
+        String cidade,
+        String estado
+    ) {
+        new Endereco(
+            cep,
+            logradouro,
+            numero,
+            complemento,
+            bairro,
+            cidade,
+            estado
+        );
         this.enderecoOrigem = enderecoOrigem;
         this.cep = cep;
         this.logradouro = logradouro;
@@ -32,10 +56,26 @@ public final class EnderecoPedido {
         this.estado = estado;
     }
 
-    public static EnderecoPedido restaurar(String cep, String logradouro, String numero,
-            String complemento, String bairro, String cidade, String estado, Endereco enderecoOrigem) {
-        return new EnderecoPedido(enderecoOrigem, cep, logradouro, numero,
-                complemento, bairro, cidade, estado);
+    public static EnderecoPedido restaurar(
+        String cep,
+        String logradouro,
+        String numero,
+        String complemento,
+        String bairro,
+        String cidade,
+        String estado,
+        Endereco enderecoOrigem
+    ) {
+        return new EnderecoPedido(
+            enderecoOrigem,
+            cep,
+            logradouro,
+            numero,
+            complemento,
+            bairro,
+            cidade,
+            estado
+        );
     }
 
     public Optional<Endereco> getEnderecoOrigem() {

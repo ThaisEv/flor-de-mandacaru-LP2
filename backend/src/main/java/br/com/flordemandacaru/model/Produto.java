@@ -1,13 +1,13 @@
 package br.com.flordemandacaru.model;
 
+import br.com.flordemandacaru.enums.FinalidadeImagem;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-import br.com.flordemandacaru.enums.FinalidadeImagem;
-
 public abstract class Produto implements ImagemAssociavel {
+
     private Long id;
     private String codigo;
     private String nome;
@@ -18,16 +18,25 @@ public abstract class Produto implements ImagemAssociavel {
     private final ColecaoImagens imagens = new ColecaoImagens();
     private final ColecaoCores cores = new ColecaoCores();
 
-    protected Produto(String nome, String descricao, BigDecimal preco, int quantidadeEstoque) {
+    protected Produto(
+        String nome,
+        String descricao,
+        BigDecimal preco,
+        int quantidadeEstoque
+    ) {
         this.nome = textoObrigatorio(nome, "nome");
-        this.descricao = Objects.requireNonNull(descricao, "descrição não pode ser nula");
+        this.descricao = Objects.requireNonNull(
+            descricao,
+            "descrição não pode ser nula"
+        );
         atualizarPreco(preco);
         atualizarEstoque(quantidadeEstoque);
     }
 
     protected static String textoObrigatorio(String valor, String campo) {
-        if (valor == null || valor.isBlank())
-            throw new IllegalArgumentException(campo + " é obrigatório");
+        if (
+            valor == null || valor.isBlank()
+        ) throw new IllegalArgumentException(campo + " é obrigatório");
         return valor.trim();
     }
 
@@ -55,8 +64,11 @@ public abstract class Produto implements ImagemAssociavel {
 
     public void setCodigo(String codigo) {
         String validado = CodigoCatalogo.validar(codigo, getPrefixoCodigo());
-        if (this.codigo != null && !this.codigo.equals(validado))
-            throw new IllegalStateException("o código do produto é estável e não pode ser alterado");
+        if (
+            this.codigo != null && !this.codigo.equals(validado)
+        ) throw new IllegalStateException(
+            "o código do produto é estável e não pode ser alterado"
+        );
         this.codigo = validado;
     }
 
@@ -101,14 +113,18 @@ public abstract class Produto implements ImagemAssociavel {
     }
 
     public void atualizarPreco(BigDecimal preco) {
-        if (preco == null || preco.signum() < 0)
-            throw new IllegalArgumentException("preço não pode ser nulo ou negativo");
+        if (
+            preco == null || preco.signum() < 0
+        ) throw new IllegalArgumentException(
+            "preço não pode ser nulo ou negativo"
+        );
         this.preco = preco;
     }
 
     public void atualizarEstoque(int quantidade) {
-        if (quantidade < 0)
-            throw new IllegalArgumentException("estoque não pode ser negativo");
+        if (quantidade < 0) throw new IllegalArgumentException(
+            "estoque não pode ser negativo"
+        );
         this.quantidadeEstoque = quantidade;
     }
 
@@ -121,10 +137,14 @@ public abstract class Produto implements ImagemAssociavel {
     }
 
     public void validarDisponibilidade(int quantidade) {
-        if (quantidade <= 0)
-            throw new IllegalArgumentException("quantidade deve ser positiva");
-        if (!ativo || quantidadeEstoque < quantidade)
-            throw new IllegalStateException("produto indisponível ou sem estoque suficiente: " + nome);
+        if (quantidade <= 0) throw new IllegalArgumentException(
+            "quantidade deve ser positiva"
+        );
+        if (
+            !ativo || quantidadeEstoque < quantidade
+        ) throw new IllegalStateException(
+            "produto indisponível ou sem estoque suficiente: " + nome
+        );
     }
 
     public void baixarEstoque(int quantidade) {
@@ -137,8 +157,9 @@ public abstract class Produto implements ImagemAssociavel {
     }
 
     public void setId(Long id) {
-        if (id != null && id <= 0)
-            throw new IllegalArgumentException("id deve ser positivo");
+        if (id != null && id <= 0) throw new IllegalArgumentException(
+            "id deve ser positivo"
+        );
         this.id = id;
     }
 
@@ -155,7 +176,10 @@ public abstract class Produto implements ImagemAssociavel {
     }
 
     public void setDescricao(String descricao) {
-        this.descricao = Objects.requireNonNull(descricao, "descrição não pode ser nula");
+        this.descricao = Objects.requireNonNull(
+            descricao,
+            "descrição não pode ser nula"
+        );
     }
 
     public BigDecimal getPreco() {

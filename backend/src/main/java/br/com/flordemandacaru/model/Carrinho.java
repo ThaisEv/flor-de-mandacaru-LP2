@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Objects;
 
 public class Carrinho {
+
     private Long id;
     private final Cliente cliente;
     private final LocalDateTime dataCriacao = LocalDateTime.now();
@@ -21,29 +22,41 @@ public class Carrinho {
         return adicionarItem(produto, quantidade, null);
     }
 
-    public ItemCarrinho adicionarItem(Produto produto, int quantidade, Personalizacao personalizacao) {
+    public ItemCarrinho adicionarItem(
+        Produto produto,
+        int quantidade,
+        Personalizacao personalizacao
+    ) {
         produto.validarDisponibilidade(quantidade);
-        if (personalizacao != null)
-            personalizacao.validarPara(produto);
-        ItemCarrinho item = new ItemCarrinho(produto, quantidade, produto.getPreco());
+        if (personalizacao != null) personalizacao.validarPara(produto);
+        ItemCarrinho item = new ItemCarrinho(
+            produto,
+            quantidade,
+            produto.getPreco()
+        );
         item.definirPersonalizacao(personalizacao);
         itens.add(item);
         return item;
     }
 
     public void removerItem(ItemCarrinho item) {
-        if (!itens.remove(item))
-            throw new IllegalArgumentException("item não pertence ao carrinho");
+        if (!itens.remove(item)) throw new IllegalArgumentException(
+            "item não pertence ao carrinho"
+        );
     }
 
     public void atualizarQuantidade(ItemCarrinho item, int quantidade) {
-        if (!itens.contains(item))
-            throw new IllegalArgumentException("item não pertence ao carrinho");
+        if (!itens.contains(item)) throw new IllegalArgumentException(
+            "item não pertence ao carrinho"
+        );
         item.atualizarQuantidade(quantidade);
     }
 
     public BigDecimal calcularTotal() {
-        return itens.stream().map(ItemCarrinho::calcularSubtotal).reduce(BigDecimal.ZERO, BigDecimal::add);
+        return itens
+            .stream()
+            .map(ItemCarrinho::calcularSubtotal)
+            .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
     public void limpar() {

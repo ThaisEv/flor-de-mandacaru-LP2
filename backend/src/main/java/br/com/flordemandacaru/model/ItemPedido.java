@@ -5,6 +5,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 public class ItemPedido {
+
     private Long id;
     private final Produto produto;
     private final String produtoCodigoSnapshot;
@@ -14,32 +15,67 @@ public class ItemPedido {
     private final BigDecimal subtotal;
     private final PersonalizacaoPedido personalizacao;
 
-    public ItemPedido(Produto produto, int quantidade, BigDecimal precoUnitario,
-            PersonalizacaoPedido personalizacao) {
-        this(Objects.requireNonNull(produto, "produto obrigatório"),
-                produto.getCodigo(), produto.getNome(), quantidade, precoUnitario, personalizacao);
+    public ItemPedido(
+        Produto produto,
+        int quantidade,
+        BigDecimal precoUnitario,
+        PersonalizacaoPedido personalizacao
+    ) {
+        this(
+            Objects.requireNonNull(produto, "produto obrigatório"),
+            produto.getCodigo(),
+            produto.getNome(),
+            quantidade,
+            precoUnitario,
+            personalizacao
+        );
     }
 
-    private ItemPedido(Produto produto, String produtoCodigoSnapshot, String produtoNomeSnapshot,
-            int quantidade, BigDecimal precoUnitario, PersonalizacaoPedido personalizacao) {
-        if (quantidade <= 0)
-            throw new IllegalArgumentException("quantidade deve ser positiva");
-        if (precoUnitario == null || precoUnitario.signum() < 0)
-            throw new IllegalArgumentException("preço unitário inválido");
+    private ItemPedido(
+        Produto produto,
+        String produtoCodigoSnapshot,
+        String produtoNomeSnapshot,
+        int quantidade,
+        BigDecimal precoUnitario,
+        PersonalizacaoPedido personalizacao
+    ) {
+        if (quantidade <= 0) throw new IllegalArgumentException(
+            "quantidade deve ser positiva"
+        );
+        if (
+            precoUnitario == null || precoUnitario.signum() < 0
+        ) throw new IllegalArgumentException("preço unitário inválido");
         this.produto = produto;
-        this.produtoCodigoSnapshot = Produto.textoObrigatorio(produtoCodigoSnapshot, "código do produto");
-        this.produtoNomeSnapshot = Produto.textoObrigatorio(produtoNomeSnapshot, "nome do produto");
+        this.produtoCodigoSnapshot = Produto.textoObrigatorio(
+            produtoCodigoSnapshot,
+            "código do produto"
+        );
+        this.produtoNomeSnapshot = Produto.textoObrigatorio(
+            produtoNomeSnapshot,
+            "nome do produto"
+        );
         this.quantidade = quantidade;
         this.precoUnitario = precoUnitario;
         this.personalizacao = personalizacao;
         this.subtotal = calcularSubtotal();
     }
 
-    public static ItemPedido restaurar(Produto produto, String produtoCodigoSnapshot,
-            String produtoNomeSnapshot, int quantidade, BigDecimal precoUnitario,
-            PersonalizacaoPedido personalizacao) {
-        return new ItemPedido(produto, produtoCodigoSnapshot, produtoNomeSnapshot,
-                quantidade, precoUnitario, personalizacao);
+    public static ItemPedido restaurar(
+        Produto produto,
+        String produtoCodigoSnapshot,
+        String produtoNomeSnapshot,
+        int quantidade,
+        BigDecimal precoUnitario,
+        PersonalizacaoPedido personalizacao
+    ) {
+        return new ItemPedido(
+            produto,
+            produtoCodigoSnapshot,
+            produtoNomeSnapshot,
+            quantidade,
+            precoUnitario,
+            personalizacao
+        );
     }
 
     public static ItemPedido copiarDe(ItemCarrinho item) {
@@ -52,7 +88,12 @@ public class ItemPedido {
             adicional = snapshot.getValorAdicionalSnapshot();
         }
         BigDecimal unit = item.getPrecoUnitario().add(adicional);
-        return new ItemPedido(item.getProduto(), item.getQuantidade(), unit, snapshot);
+        return new ItemPedido(
+            item.getProduto(),
+            item.getQuantidade(),
+            unit,
+            snapshot
+        );
     }
 
     public BigDecimal calcularSubtotal() {
@@ -64,8 +105,9 @@ public class ItemPedido {
     }
 
     public void setId(Long id) {
-        if (id != null && id <= 0)
-            throw new IllegalArgumentException("id deve ser positivo");
+        if (id != null && id <= 0) throw new IllegalArgumentException(
+            "id deve ser positivo"
+        );
         this.id = id;
     }
 

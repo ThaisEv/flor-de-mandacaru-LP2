@@ -3,6 +3,7 @@ package br.com.flordemandacaru.model;
 import java.util.Objects;
 
 public class ItemComposicao {
+
     private Long id;
     private final Produto produto;
     private int quantidade;
@@ -13,8 +14,9 @@ public class ItemComposicao {
     }
 
     public void atualizarQuantidade(int v) {
-        if (v <= 0)
-            throw new IllegalArgumentException("quantidade deve ser positiva");
+        if (v <= 0) throw new IllegalArgumentException(
+            "quantidade deve ser positiva"
+        );
         quantidade = v;
     }
 

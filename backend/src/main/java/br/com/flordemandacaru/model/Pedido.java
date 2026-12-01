@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Objects;
 
 public class Pedido {
+
     private Long id;
     private final Cliente cliente;
     private final EnderecoPedido enderecoEntrega;
@@ -19,20 +20,28 @@ public class Pedido {
 
     public Pedido(Cliente cliente, Endereco enderecoEntrega) {
         this.cliente = Objects.requireNonNull(cliente, "cliente obrigatório");
-        Endereco enderecoValidado = Objects.requireNonNull(enderecoEntrega, "endereço de entrega obrigatório");
-        if (!cliente.getEnderecos().contains(enderecoEntrega))
-            throw new IllegalArgumentException("endereço não pertence ao cliente");
+        Endereco enderecoValidado = Objects.requireNonNull(
+            enderecoEntrega,
+            "endereço de entrega obrigatório"
+        );
+        if (
+            !cliente.getEnderecos().contains(enderecoEntrega)
+        ) throw new IllegalArgumentException(
+            "endereço não pertence ao cliente"
+        );
         this.enderecoEntrega = new EnderecoPedido(enderecoValidado);
     }
 
     public static Pedido criarDoCarrinho(Carrinho carrinho, Endereco endereco) {
         Objects.requireNonNull(carrinho, "carrinho obrigatório");
-        if (carrinho.getItens().isEmpty())
-            throw new IllegalStateException("não é possível criar pedido vazio");
+        if (carrinho.getItens().isEmpty()) throw new IllegalStateException(
+            "não é possível criar pedido vazio"
+        );
         Pedido p = new Pedido(carrinho.getCliente(), endereco);
         for (ItemCarrinho i : carrinho.getItens()) {
-            if (i.getPersonalizacao() != null)
-                i.getPersonalizacao().validarParaPedido(i.getProduto());
+            if (
+                i.getPersonalizacao() != null
+            ) i.getPersonalizacao().validarParaPedido(i.getProduto());
             p.itens.add(ItemPedido.copiarDe(i));
         }
         p.calcularTotal();
@@ -40,58 +49,83 @@ public class Pedido {
     }
 
     public void adicionarItem(ItemPedido item) {
-        if (status != StatusPedido.AGUARDANDO_PAGAMENTO)
-            throw new IllegalStateException("pedido já finalizado");
+        if (
+            status != StatusPedido.AGUARDANDO_PAGAMENTO
+        ) throw new IllegalStateException("pedido já finalizado");
         itens.add(Objects.requireNonNull(item));
         calcularTotal();
     }
 
     public void adicionarPagamento(Pagamento pagamento) {
-        if (status == StatusPedido.CANCELADO || status == StatusPedido.ENTREGUE)
-            throw new IllegalStateException("pedido não aceita pagamentos neste estado");
+        if (
+            status == StatusPedido.CANCELADO || status == StatusPedido.ENTREGUE
+        ) throw new IllegalStateException(
+            "pedido não aceita pagamentos neste estado"
+        );
         Objects.requireNonNull(pagamento);
         pagamento.associarPedido(this);
         pagamentos.add(pagamento);
     }
 
     public void finalizar() {
-        if (itens.isEmpty())
-            throw new IllegalStateException("pedido deve conter ao menos um item");
+        if (itens.isEmpty()) throw new IllegalStateException(
+            "pedido deve conter ao menos um item"
+        );
         calcularTotal();
     }
 
     public void cancelar() {
-        if (status == StatusPedido.CANCELADO)
-            throw new IllegalStateException("pedido já cancelado");
-        if (status == StatusPedido.EM_PREPARACAO || status == StatusPedido.ENVIADO || status == StatusPedido.ENTREGUE)
-            throw new IllegalStateException("pedido não pode ser cancelado neste estado");
+        if (status == StatusPedido.CANCELADO) throw new IllegalStateException(
+            "pedido já cancelado"
+        );
+        if (
+            status == StatusPedido.EM_PREPARACAO ||
+            status == StatusPedido.ENVIADO ||
+            status == StatusPedido.ENTREGUE
+        ) throw new IllegalStateException(
+            "pedido não pode ser cancelado neste estado"
+        );
         status = StatusPedido.CANCELADO;
     }
 
     public BigDecimal calcularTotal() {
-        valorTotal = itens.stream().map(ItemPedido::calcularSubtotal).reduce(BigDecimal.ZERO, BigDecimal::add);
+        valorTotal = itens
+            .stream()
+            .map(ItemPedido::calcularSubtotal)
+            .reduce(BigDecimal.ZERO, BigDecimal::add);
         return valorTotal;
     }
 
     public void atualizarStatus(StatusPedido novo) {
         Objects.requireNonNull(novo);
         boolean permitido = switch (status) {
-            case AGUARDANDO_PAGAMENTO -> novo == StatusPedido.PAGO || novo == StatusPedido.CANCELADO;
-            case PAGO -> novo == StatusPedido.EM_PREPARACAO || novo == StatusPedido.CANCELADO;
+            case AGUARDANDO_PAGAMENTO -> novo == StatusPedido.PAGO ||
+                novo == StatusPedido.CANCELADO;
+            case PAGO -> novo == StatusPedido.EM_PREPARACAO ||
+                novo == StatusPedido.CANCELADO;
             case EM_PREPARACAO -> novo == StatusPedido.ENVIADO;
             case ENVIADO -> novo == StatusPedido.ENTREGUE;
             default -> false;
         };
-        if (!permitido)
-            throw new IllegalStateException("transição de status inválida: " + status + " -> " + novo);
+        if (!permitido) throw new IllegalStateException(
+            "transição de status inválida: " + status + " -> " + novo
+        );
         status = novo;
     }
 
     public void confirmarPagamento() {
-        if (pagamentos.stream().noneMatch(p -> p.getStatus() == br.com.flordemandacaru.enums.StatusPagamento.APROVADO))
-            throw new IllegalStateException("não há pagamento aprovado");
-        if (status == StatusPedido.AGUARDANDO_PAGAMENTO)
-            atualizarStatus(StatusPedido.PAGO);
+        if (
+            pagamentos
+                .stream()
+                .noneMatch(
+                    p ->
+                        p.getStatus() ==
+                        br.com.flordemandacaru.enums.StatusPagamento.APROVADO
+                )
+        ) throw new IllegalStateException("não há pagamento aprovado");
+        if (status == StatusPedido.AGUARDANDO_PAGAMENTO) atualizarStatus(
+            StatusPedido.PAGO
+        );
     }
 
     public Long getId() {

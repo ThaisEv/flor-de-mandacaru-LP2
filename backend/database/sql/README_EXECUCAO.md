@@ -1,6 +1,6 @@
-# Banco de dados — Flor de Mandacaru
+# Scripts SQL históricos — Flor de Mandacaru
 
-Scripts SQL para PostgreSQL, derivados do DER atualizado da Flor de Mandacaru.
+Scripts SQL preservados como documentação/histórico da modelagem PostgreSQL. A aplicação atual não os executa e não depende de PostgreSQL.
 
 ## Pré-requisitos
 
@@ -16,7 +16,9 @@ Execute os arquivos no banco `flor_de_mandacaru`:
 2. `02_relacionamentos.sql` — cria as chaves estrangeiras.
 3. `03_integridade.sql` — cria índices e triggers de integridade.
 4. `04_dados_iniciais.sql` — cadastra os tamanhos e o layout P.
-5. `05_validacao.sql` — consultas de conferência.
+5. `06_layouts_tamanhos.sql` — cadastra os layouts PP, M, G e GG necessários ao montador.
+6. `05_validacao.sql` — consultas de conferência.
+7. `07_sequencias_catalogo.sql` — cria sequências de códigos independentes para os seis tipos, preservando os maiores sufixos existentes.
 
 ## Atenção sobre os layouts
 
@@ -24,7 +26,7 @@ O DER define as quantidades PP=1, P=5, M=7, G=15 e GG=20, mas só informa as coo
 
 O banco impede que um layout ultrapasse a quantidade de flores definida. A exigência de que o layout esteja completo deve ser validada no fluxo de personalização/fechamento do pedido. Assim, é possível cadastrar os tamanhos e avançar no desenvolvimento sem inventar coordenadas para PP, M, G e GG.
 
-O script 04 cadastra os cinco tamanhos e somente as cinco posições do tamanho P, cujas coordenadas já foram definidas no DER. Os demais layouts ficam pendentes de definição visual.
+O script 04 cadastra os cinco tamanhos e as cinco posições do tamanho P. O script 06 completa posições PP, M, G e GG para habilitar a personalização em todos os tamanhos. Ele preserva as posições P já definidas no DER.
 
 ## Observações de implementação
 

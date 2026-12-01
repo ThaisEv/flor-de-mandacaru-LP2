@@ -1,12 +1,12 @@
 package br.com.flordemandacaru.model;
 
+import br.com.flordemandacaru.enums.FinalidadeImagem;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
-import br.com.flordemandacaru.enums.FinalidadeImagem;
-
 public class Laco implements ImagemAssociavel {
+
     private Long id;
     private String codigo;
     private String material;
@@ -21,8 +21,9 @@ public class Laco implements ImagemAssociavel {
     }
 
     public void atualizarPrecoAdicional(BigDecimal v) {
-        if (v == null || v.signum() < 0)
-            throw new IllegalArgumentException("preço adicional inválido");
+        if (v == null || v.signum() < 0) throw new IllegalArgumentException(
+            "preço adicional inválido"
+        );
         precoAdicional = v;
     }
 
@@ -44,8 +45,11 @@ public class Laco implements ImagemAssociavel {
 
     public void setCodigo(String codigo) {
         String validado = CodigoCatalogo.validar(codigo, "LAC");
-        if (this.codigo != null && !this.codigo.equals(validado))
-            throw new IllegalStateException("o código do laço é estável e não pode ser alterado");
+        if (
+            this.codigo != null && !this.codigo.equals(validado)
+        ) throw new IllegalStateException(
+            "o código do laço é estável e não pode ser alterado"
+        );
         this.codigo = validado;
     }
 
@@ -78,8 +82,7 @@ public class Laco implements ImagemAssociavel {
     }
 
     public void validarDisponibilidade() {
-        if (!ativo)
-            throw new IllegalStateException("laço indisponível");
+        if (!ativo) throw new IllegalStateException("laço indisponível");
     }
 
     public Long getId() {

@@ -1,11 +1,19 @@
 package br.com.flordemandacaru.model;
 
 public class Endereco {
+
     private Long id;
     private String cep, logradouro, numero, complemento, bairro, cidade, estado;
 
-    public Endereco(String cep, String logradouro, String numero, String complemento, String bairro, String cidade,
-            String estado) {
+    public Endereco(
+        String cep,
+        String logradouro,
+        String numero,
+        String complemento,
+        String bairro,
+        String cidade,
+        String estado
+    ) {
         this.cep = cep;
         this.logradouro = logradouro;
         this.numero = numero;
@@ -13,13 +21,22 @@ public class Endereco {
         this.bairro = bairro;
         this.cidade = cidade;
         this.estado = estado;
-        if (!validar())
-            throw new IllegalArgumentException("endereço incompleto ou inválido");
+        if (!validar()) throw new IllegalArgumentException(
+            "endereço incompleto ou inválido"
+        );
     }
 
     public boolean validar() {
-        return cep != null && cep.matches("\\d{5}-?\\d{3}") && naoVazio(logradouro) && naoVazio(numero)
-                && naoVazio(bairro) && naoVazio(cidade) && estado != null && estado.matches("[A-Za-z]{2}");
+        return (
+            cep != null &&
+            cep.matches("\\d{5}-?\\d{3}") &&
+            naoVazio(logradouro) &&
+            naoVazio(numero) &&
+            naoVazio(bairro) &&
+            naoVazio(cidade) &&
+            estado != null &&
+            estado.matches("[A-Za-z]{2}")
+        );
     }
 
     private static boolean naoVazio(String s) {

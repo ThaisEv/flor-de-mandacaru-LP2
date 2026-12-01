@@ -3,13 +3,25 @@ package br.com.flordemandacaru.model;
 import java.math.BigDecimal;
 
 public class Planta extends Produto {
+
     private String nomeCientifico, necessidadeAgua, luminosidade, cuidados, tipoPlanta;
     private boolean possuiFlor;
     private String epocaFloracao, tipoFolhagem;
 
-    public Planta(String nome, String descricao, BigDecimal preco, int estoque, String nomeCientifico,
-            String necessidadeAgua, String luminosidade, String cuidados, String tipoPlanta,
-            boolean possuiFlor, String epocaFloracao, String tipoFolhagem) {
+    public Planta(
+        String nome,
+        String descricao,
+        BigDecimal preco,
+        int estoque,
+        String nomeCientifico,
+        String necessidadeAgua,
+        String luminosidade,
+        String cuidados,
+        String tipoPlanta,
+        boolean possuiFlor,
+        String epocaFloracao,
+        String tipoFolhagem
+    ) {
         super(nome, descricao, preco, estoque);
         this.nomeCientifico = nomeCientifico;
         this.necessidadeAgua = necessidadeAgua;
@@ -72,8 +84,9 @@ public class Planta extends Produto {
 
     @Override
     public void adicionarCor(Cor cor) {
-        if (!possuiFlor)
-            throw new IllegalStateException("planta sem flor não pode ter cores de flor associadas");
+        if (!possuiFlor) throw new IllegalStateException(
+            "planta sem flor não pode ter cores de flor associadas"
+        );
         super.adicionarCor(cor);
     }
 
@@ -90,8 +103,7 @@ public class Planta extends Produto {
     }
 
     public void setEpocaFloracao(String v) {
-        if (possuiFlor)
-            epocaFloracao = v;
+        if (possuiFlor) epocaFloracao = v;
     }
 
     public String getTipoFolhagem() {

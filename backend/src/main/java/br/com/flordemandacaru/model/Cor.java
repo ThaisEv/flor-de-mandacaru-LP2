@@ -1,6 +1,7 @@
 package br.com.flordemandacaru.model;
 
 public class Cor {
+
     private Long id;
     private String nome;
     private String codigoHexadecimal;
@@ -8,7 +9,10 @@ public class Cor {
 
     public Cor(String nome, String codigoHexadecimal, String descricao) {
         this.nome = Produto.textoObrigatorio(nome, "nome");
-        this.codigoHexadecimal = Produto.textoObrigatorio(codigoHexadecimal, "código hexadecimal");
+        this.codigoHexadecimal = Produto.textoObrigatorio(
+            codigoHexadecimal,
+            "código hexadecimal"
+        );
         this.descricao = descricao;
     }
 
@@ -17,10 +21,12 @@ public class Cor {
     }
 
     public void setId(Long id) {
-        if (id != null && id <= 0)
-            throw new IllegalArgumentException("id deve ser positivo");
-        if (this.id != null && !this.id.equals(id))
-            throw new IllegalStateException("o id da cor não pode ser alterado");
+        if (id != null && id <= 0) throw new IllegalArgumentException(
+            "id deve ser positivo"
+        );
+        if (
+            this.id != null && !this.id.equals(id)
+        ) throw new IllegalStateException("o id da cor não pode ser alterado");
         this.id = id;
     }
 
@@ -37,7 +43,10 @@ public class Cor {
     }
 
     public void setCodigoHexadecimal(String codigoHexadecimal) {
-        this.codigoHexadecimal = Produto.textoObrigatorio(codigoHexadecimal, "código hexadecimal");
+        this.codigoHexadecimal = Produto.textoObrigatorio(
+            codigoHexadecimal,
+            "código hexadecimal"
+        );
     }
 
     public String getDescricao() {

@@ -7,13 +7,21 @@ import java.util.List;
 import java.util.Objects;
 
 public class Buque extends Produto implements Componivel {
+
     private String estilo;
     private Papel papelPadrao;
     private Laco lacoPadrao;
     private final List<ItemComposicao> composicao = new ArrayList<>();
 
-    public Buque(String nome, String descricao, BigDecimal preco, int estoque, String estilo,
-            Papel papel, Laco laco) {
+    public Buque(
+        String nome,
+        String descricao,
+        BigDecimal preco,
+        int estoque,
+        String estilo,
+        Papel papel,
+        Laco laco
+    ) {
         super(nome, descricao, preco, estoque);
         this.estilo = textoObrigatorio(estilo, "estilo");
         papelPadrao = Objects.requireNonNull(papel, "buquê exige papel padrão");
@@ -29,22 +37,32 @@ public class Buque extends Produto implements Componivel {
 
     @Override
     public void adicionarComponente(Produto p, int qtd) {
-        if (p == this)
-            throw new IllegalArgumentException("produto não pode compor a si mesmo");
-        if (!(p instanceof Planta))
-            throw new IllegalArgumentException("buquês aceitam plantas como componentes");
+        if (p == this) throw new IllegalArgumentException(
+            "produto não pode compor a si mesmo"
+        );
+        if (!(p instanceof Planta)) throw new IllegalArgumentException(
+            "buquês aceitam plantas como componentes"
+        );
         p.validarDisponibilidade(qtd);
-        ItemComposicao item = composicao.stream().filter(i -> i.getProduto() == p).findFirst().orElse(null);
-        if (item == null)
+        ItemComposicao item = composicao
+            .stream()
+            .filter(i -> i.getProduto() == p)
+            .findFirst()
+            .orElse(null);
+        if (item == null) {
             composicao.add(new ItemComposicao(p, qtd));
-        else
-            item.atualizarQuantidade(item.getQuantidade() + qtd);
+        } else {
+            int total = Math.addExact(item.getQuantidade(), qtd);
+            p.validarDisponibilidade(total);
+            item.atualizarQuantidade(total);
+        }
     }
 
     @Override
     public void removerComponente(Produto p) {
-        if (!composicao.removeIf(i -> i.getProduto() == p))
-            throw new IllegalArgumentException("componente não encontrado");
+        if (
+            !composicao.removeIf(i -> i.getProduto() == p)
+        ) throw new IllegalArgumentException("componente não encontrado");
     }
 
     @Override

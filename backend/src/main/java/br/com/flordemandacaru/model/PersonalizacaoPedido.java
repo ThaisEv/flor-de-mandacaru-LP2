@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public final class PersonalizacaoPedido {
+
     private final TamanhoBuque tamanhoBuque;
     private final String tamanhoCodigoSnapshot;
     private final Integer quantidadeFloresSnapshot;
@@ -25,8 +26,10 @@ public final class PersonalizacaoPedido {
 
     private PersonalizacaoPedido(Personalizacao personalizacao) {
         tamanhoBuque = personalizacao.getTamanhoBuque();
-        tamanhoCodigoSnapshot = tamanhoBuque == null ? null : tamanhoBuque.getCodigo();
-        quantidadeFloresSnapshot = tamanhoBuque == null ? null : tamanhoBuque.getQuantidadeFlores();
+        tamanhoCodigoSnapshot =
+            tamanhoBuque == null ? null : tamanhoBuque.getCodigo();
+        quantidadeFloresSnapshot =
+            tamanhoBuque == null ? null : tamanhoBuque.getQuantidadeFlores();
 
         papel = personalizacao.getPapel();
         papelCodigoSnapshot = papel == null ? null : papel.getCodigo();
@@ -44,15 +47,24 @@ public final class PersonalizacaoPedido {
         vasoPrecoSnapshot = vaso == null ? null : vaso.getPreco();
 
         valorAdicionalSnapshot = personalizacao.calcularValorAdicional();
-        flores = personalizacao.getItens().stream()
-                .map(item -> new FlorPedido(item.getPlanta(), item.getQuantidade(),
-                        item.getPosicao(), item.getPrecoUnitario()))
-                .collect(Collectors.toUnmodifiableList());
+        flores = personalizacao
+            .getItens()
+            .stream()
+            .map(item ->
+                new FlorPedido(
+                    item.getPlanta(),
+                    item.getQuantidade(),
+                    item.getPosicao(),
+                    item.getPrecoUnitario()
+                )
+            )
+            .collect(Collectors.toUnmodifiableList());
     }
 
     public static PersonalizacaoPedido copiarDe(Personalizacao personalizacao) {
-        if (personalizacao == null)
-            throw new IllegalArgumentException("personalização obrigatória");
+        if (personalizacao == null) throw new IllegalArgumentException(
+            "personalização obrigatória"
+        );
         return new PersonalizacaoPedido(personalizacao);
     }
 

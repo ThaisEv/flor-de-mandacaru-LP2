@@ -11,12 +11,20 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class SincronizacaoModeloTest {
+
     @Test
     void associaCoresSemDuplicarEPermiteCompartilharEntreEntidades() {
         Cor branca = new Cor("Branca", "#FFFFFF", "Branco floral");
         Planta rosa = planta("Rosa branca");
-        Vaso vaso = new Vaso("Vaso claro", "Vaso de cerâmica", BigDecimal.TEN, 4,
-                "cerâmica", BigDecimal.TEN, BigDecimal.TEN);
+        Vaso vaso = new Vaso(
+            "Vaso claro",
+            "Vaso de cerâmica",
+            BigDecimal.TEN,
+            4,
+            "cerâmica",
+            BigDecimal.TEN,
+            BigDecimal.TEN
+        );
         Papel papel = new Papel("Papel seda", BigDecimal.ONE);
 
         rosa.adicionarCor(branca);
@@ -26,7 +34,9 @@ class SincronizacaoModeloTest {
         assertEquals(List.of(branca), rosa.getCores());
         assertEquals(List.of(branca), vaso.getCores());
         assertEquals(List.of(branca), papel.getCores());
-        assertThrows(IllegalArgumentException.class, () -> rosa.adicionarCor(branca));
+        assertThrows(IllegalArgumentException.class, () ->
+            rosa.adicionarCor(branca)
+        );
         assertTrue(rosa.removerCor(branca));
         assertFalse(rosa.removerCor(branca));
     }
@@ -39,8 +49,9 @@ class SincronizacaoModeloTest {
         rosa.setPossuiFlor(false);
 
         assertTrue(rosa.getCores().isEmpty());
-        assertThrows(IllegalStateException.class,
-                () -> rosa.adicionarCor(new Cor("Amarela", "#FFFF00", null)));
+        assertThrows(IllegalStateException.class, () ->
+            rosa.adicionarCor(new Cor("Amarela", "#FFFF00", null))
+        );
     }
 
     @Test
@@ -50,7 +61,9 @@ class SincronizacaoModeloTest {
         assertEquals(7, new TamanhoBuque("M").getQuantidadeFlores());
         assertEquals(15, new TamanhoBuque("G").getQuantidadeFlores());
         assertEquals(20, new TamanhoBuque("GG").getQuantidadeFlores());
-        assertThrows(IllegalArgumentException.class, () -> new TamanhoBuque("EXTRA"));
+        assertThrows(IllegalArgumentException.class, () ->
+            new TamanhoBuque("EXTRA")
+        );
 
         TamanhoBuque pequeno = tamanhoP();
         pequeno.validarLayoutCompleto();
@@ -63,10 +76,12 @@ class SincronizacaoModeloTest {
     void tamanhoRejeitaOrdemECoordenadaDuplicadas() {
         TamanhoBuque pequeno = new TamanhoBuque("P");
         pequeno.adicionarPosicao(new PosicaoBuque(1, 2, 2));
-        assertThrows(IllegalArgumentException.class,
-                () -> pequeno.adicionarPosicao(new PosicaoBuque(1, 3, 3)));
-        assertThrows(IllegalArgumentException.class,
-                () -> pequeno.adicionarPosicao(new PosicaoBuque(2, 2, 2)));
+        assertThrows(IllegalArgumentException.class, () ->
+            pequeno.adicionarPosicao(new PosicaoBuque(1, 3, 3))
+        );
+        assertThrows(IllegalArgumentException.class, () ->
+            pequeno.adicionarPosicao(new PosicaoBuque(2, 2, 2))
+        );
     }
 
     @Test
@@ -77,8 +92,15 @@ class SincronizacaoModeloTest {
         papel.setCodigo("PAP-001");
         Laco laco = new Laco("Cetim", BigDecimal.ONE);
         laco.setCodigo("LAC-001");
-        Buque buque = new Buque("Buquê de rosas", "Buquê personalizado", BigDecimal.TEN, 10,
-                "clássico", papel, laco);
+        Buque buque = new Buque(
+            "Buquê de rosas",
+            "Buquê personalizado",
+            BigDecimal.TEN,
+            10,
+            "clássico",
+            papel,
+            laco
+        );
         buque.setCodigo("BUQ-001");
 
         Personalizacao incompleta = new Personalizacao();
@@ -86,10 +108,13 @@ class SincronizacaoModeloTest {
         incompleta.setPapel(papel);
         incompleta.setLaco(laco);
         incompleta.adicionarPlanta(rosa, pequeno.getPosicoes().get(0));
-        assertThrows(IllegalArgumentException.class,
-                () -> incompleta.adicionarPlanta(rosa, pequeno.getPosicoes().get(0)));
+        assertThrows(IllegalArgumentException.class, () ->
+            incompleta.adicionarPlanta(rosa, pequeno.getPosicoes().get(0))
+        );
         assertTrue(incompleta.validar());
-        assertThrows(IllegalStateException.class, () -> incompleta.validarParaPedido(buque));
+        assertThrows(IllegalStateException.class, () ->
+            incompleta.validarParaPedido(buque)
+        );
     }
 
     @Test
@@ -102,8 +127,15 @@ class SincronizacaoModeloTest {
         papel.setCodigo("PAP-001");
         Laco laco = new Laco("Cetim", BigDecimal.valueOf(2));
         laco.setCodigo("LAC-001");
-        Buque buque = new Buque("Buquê de rosas", "Buquê personalizado", BigDecimal.TEN, 10,
-                "clássico", papel, laco);
+        Buque buque = new Buque(
+            "Buquê de rosas",
+            "Buquê personalizado",
+            BigDecimal.TEN,
+            10,
+            "clássico",
+            papel,
+            laco
+        );
         buque.setCodigo("BUQ-001");
 
         TamanhoBuque pequeno = tamanhoP();
@@ -127,11 +159,20 @@ class SincronizacaoModeloTest {
 
         assertEquals("BUQ-001", item.getProdutoCodigoSnapshot());
         assertEquals("Buquê de rosas", item.getProdutoNomeSnapshot());
-        assertEquals("PLT-001", snapshot.getFlores().get(0).getPlantaCodigoSnapshot());
-        assertEquals("Rosa branca", snapshot.getFlores().get(0).getPlantaNomeSnapshot());
+        assertEquals(
+            "PLT-001",
+            snapshot.getFlores().get(0).getPlantaCodigoSnapshot()
+        );
+        assertEquals(
+            "Rosa branca",
+            snapshot.getFlores().get(0).getPlantaNomeSnapshot()
+        );
         assertEquals("PAP-001", snapshot.getPapelCodigoSnapshot());
         assertEquals("Kraft", snapshot.getPapelNomeSnapshot());
-        assertEquals("Rua das Flores", pedido.getEnderecoEntrega().getLogradouro());
+        assertEquals(
+            "Rua das Flores",
+            pedido.getEnderecoEntrega().getLogradouro()
+        );
         assertEquals(5, snapshot.getFlores().size());
         assertEquals(1, snapshot.getFlores().get(0).getQuantidade());
         assertEquals(2, snapshot.getFlores().get(0).getLinhaSnapshot());
@@ -142,8 +183,15 @@ class SincronizacaoModeloTest {
     @Test
     void arranjoMantemQuantidadeAgrupadaSemTamanhoOuPosicao() {
         Planta rosa = planta("Rosa");
-        Arranjo arranjo = new Arranjo("Arranjo", "Arranjo de rosas", BigDecimal.TEN, 4,
-                "clássico", "médio", null);
+        Arranjo arranjo = new Arranjo(
+            "Arranjo",
+            "Arranjo de rosas",
+            BigDecimal.TEN,
+            4,
+            "clássico",
+            "médio",
+            null
+        );
         Personalizacao personalizacao = new Personalizacao();
         personalizacao.adicionarPlanta(rosa, 3);
 
@@ -157,16 +205,36 @@ class SincronizacaoModeloTest {
         Cliente cliente = clienteComEndereco();
         Carrinho carrinho = new Carrinho(cliente);
         carrinho.adicionarItem(arranjo, 1, personalizacao);
-        Pedido pedido = Pedido.criarDoCarrinho(carrinho, cliente.getEnderecos().get(0));
-        FlorPedido florSnapshot = pedido.getItens().get(0).getPersonalizacao()
-                .orElseThrow().getFlores().get(0);
+        Pedido pedido = Pedido.criarDoCarrinho(
+            carrinho,
+            cliente.getEnderecos().get(0)
+        );
+        FlorPedido florSnapshot = pedido
+            .getItens()
+            .get(0)
+            .getPersonalizacao()
+            .orElseThrow()
+            .getFlores()
+            .get(0);
         assertEquals(3, florSnapshot.getQuantidade());
         assertNull(florSnapshot.getPosicao());
     }
 
     private static Planta planta(String nome) {
-        return new Planta(nome, "Flor de corte", BigDecimal.TEN, 30, "Rosa alba",
-                "moderada", "sol", "regar", "flor", true, "primavera", "perene");
+        return new Planta(
+            nome,
+            "Flor de corte",
+            BigDecimal.TEN,
+            30,
+            "Rosa alba",
+            "moderada",
+            "sol",
+            "regar",
+            "flor",
+            true,
+            "primavera",
+            "perene"
+        );
     }
 
     private static TamanhoBuque tamanhoP() {
@@ -180,9 +248,23 @@ class SincronizacaoModeloTest {
     }
 
     private static Cliente clienteComEndereco() {
-        Cliente cliente = new Cliente("Cliente", "cliente@example.com", "hash", "11999999999");
-        cliente.adicionarEndereco(new Endereco("12345-678", "Rua das Flores", "10",
-                null, "Centro", "Recife", "PE"));
+        Cliente cliente = new Cliente(
+            "Cliente",
+            "cliente@example.com",
+            "hash",
+            "11999999999"
+        );
+        cliente.adicionarEndereco(
+            new Endereco(
+                "12345-678",
+                "Rua das Flores",
+                "10",
+                null,
+                "Centro",
+                "Recife",
+                "PE"
+            )
+        );
         return cliente;
     }
 }

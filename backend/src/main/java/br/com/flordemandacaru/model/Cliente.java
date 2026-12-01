@@ -5,12 +5,18 @@ import java.util.List;
 import java.util.Objects;
 
 public class Cliente {
+
     private Long id;
     private String nome, email, senhaHash, telefone;
     private final List<Endereco> enderecos = new ArrayList<>();
     private Carrinho carrinho;
 
-    public Cliente(String nome, String email, String senhaHash, String telefone) {
+    public Cliente(
+        String nome,
+        String email,
+        String senhaHash,
+        String telefone
+    ) {
         this.nome = Produto.textoObrigatorio(nome, "nome");
         atualizarEmail(email);
         this.senhaHash = Produto.textoObrigatorio(senhaHash, "hash da senha");
@@ -18,8 +24,9 @@ public class Cliente {
     }
 
     public void cadastrar() {
-        if (nome.isBlank() || email.isBlank() || senhaHash.isBlank())
-            throw new IllegalStateException("dados obrigatórios ausentes");
+        if (
+            nome.isBlank() || email.isBlank() || senhaHash.isBlank()
+        ) throw new IllegalStateException("dados obrigatórios ausentes");
     }
 
     public void atualizarPerfil(String nome, String email, String telefone) {
@@ -33,29 +40,35 @@ public class Cliente {
     }
 
     private void atualizarEmail(String v) {
-        if (v == null || !v.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"))
-            throw new IllegalArgumentException("e-mail inválido");
+        if (
+            v == null || !v.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
+        ) throw new IllegalArgumentException("e-mail inválido");
         email = v.toLowerCase();
     }
 
     public void adicionarEndereco(Endereco e) {
         Objects.requireNonNull(e, "endereço obrigatório");
-        if (!e.validar())
-            throw new IllegalArgumentException("endereço inválido");
-        if (!enderecos.contains(e))
-            enderecos.add(e);
+        if (!e.validar()) throw new IllegalArgumentException(
+            "endereço inválido"
+        );
+        if (!enderecos.contains(e)) enderecos.add(e);
     }
 
     public void removerEndereco(Endereco e) {
-        if (!enderecos.remove(e))
-            throw new IllegalArgumentException("endereço não pertence ao cliente");
+        if (!enderecos.remove(e)) throw new IllegalArgumentException(
+            "endereço não pertence ao cliente"
+        );
     }
 
     public void definirCarrinho(Carrinho c) {
-        if (c != null && carrinho != null && carrinho != c)
-            throw new IllegalStateException("cliente já possui carrinho ativo");
-        if (c != null && c.getCliente() != this)
-            throw new IllegalArgumentException("carrinho pertence a outro cliente");
+        if (
+            c != null && carrinho != null && carrinho != c
+        ) throw new IllegalStateException("cliente já possui carrinho ativo");
+        if (
+            c != null && c.getCliente() != this
+        ) throw new IllegalArgumentException(
+            "carrinho pertence a outro cliente"
+        );
         carrinho = c;
     }
 

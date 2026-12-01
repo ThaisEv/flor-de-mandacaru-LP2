@@ -1,4 +1,4 @@
 package br.com.flordemandacaru.model;
 
-interface ImagemAssociavel {
-}
+/** Marca entidades de catálogo que podem ser proprietárias exclusivas de imagens. */
+interface ImagemAssociavel {}
